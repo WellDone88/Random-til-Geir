@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Viktig for mobil -->
+  <title>Trekk tall</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      background: #f9f9f9;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    .btn-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      flex: 1 1 auto;
+      padding: 15px 25px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #007BFF;
+      color: white;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    p {
+      font-size: 1.1rem;
+      margin: 8px 0;
+      text-align: center;
+      word-wrap: break-word;
+      max-width: 90%;
+    }
+
+    img{
+      display: flex;
+      height: 500px;
+      border-radius: 50px;
+    }
+
+    #resultat{
+      font-family: 'Courier New', Courier, monospace;
+      color: green;
+
+    }
+
+    #trukket{
+      font-family: 'Courier New', Courier, monospace;
+      color: green;
+
+    }
+
+    #igjen{
+      font-family: 'Courier New', Courier, monospace;
+      color: green;
+
+    }
+  </style>
+</head>
+<body>
+  <h1 style="font-family: 'Courier New', Courier, monospace;" color="green">Geir sin randomizer</h1>
+
+  <div class="btn-container">
+    <button onclick="trekkTall()">Trekk Team</button>
+    <button onclick="angreTall()">Angre siste</button>
+  </div>
+
+  <h1 id="resultat"></h1>
+  <img src="GuttaKrutt.png">
+  <p id="trukket"></p>
+  <p id="igjen"></p>
+
+  <script>
+  let tallArray = ['Team 1','Team 2','Team 3','Team 4','Team 5','Team 6','Team 7'];
+  let trukketArray = [];
+
+  function oppdaterVisning() {
+    document.getElementById("trukket").textContent = 
+      "Allerede trukket: " + (trukketArray.length > 0 ? trukketArray.join(", ") : "ingen");
+
+    document.getElementById("igjen").textContent = 
+      "Gjenstår: " + (tallArray.length > 0 ? tallArray.join(", ") : "ingen");
+  }
+
+  function trekkTall() {
+    if (tallArray.length === 0) {
+      document.getElementById("resultat").textContent = "Ingen tall igjen!";
+      return;
+    }
+
+    // Velg tilfeldig team
+    let index = Math.floor(Math.random() * tallArray.length);
+    let valgtTall = tallArray[index];
+
+    // Oppdater arrays (men vis ikke ennå)
+    trukketArray.push(valgtTall);
+    tallArray.splice(index, 1);
+
+    // Nedtelling 3-2-1
+    let count = 3;
+    document.getElementById("resultat").textContent = count;
+
+    let interval = setInterval(() => {
+      count--;
+      if (count > 0) {
+        document.getElementById("resultat").textContent = count;
+      } else {
+        clearInterval(interval);
+        document.getElementById("resultat").textContent = valgtTall;
+        oppdaterVisning();
+      }
+    }, 1000);
+  }
+
+  function angreTall() {
+    if (trukketArray.length === 0) {
+      document.getElementById("resultat").textContent = "Ingen trekk å angre!";
+      return;
+    }
+
+    let sistTrukket = trukketArray.pop();
+    tallArray.push(sistTrukket);
+
+    document.getElementById("resultat").textContent = "La tilbake: " + sistTrukket;
+    oppdaterVisning();
+  }
+
+  oppdaterVisning();
+</script>
+
+  </script>
+</body>
+</html>

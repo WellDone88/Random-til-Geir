@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<button onclick="trekkTall()">Trekk tall</button>
+<button onclick="angreTall()">Angre siste</button>
+
+<p id="resultat"></p>
+<p id="trukket"></p>
+<p id="igjen"></p>
+
+<script>
+let tallArray = ['Team 1', 'Team 2', 'Team 3', 'Team 4', 'Team 5', 'Team 6', 'Team 7',];  // tall som gjenstår
+let trukketArray = [];                             // tall som har blitt trukket
+
+function oppdaterVisning() {
+  document.getElementById("trukket").textContent = 
+    "Allerede trukket: " + (trukketArray.length > 0 ? trukketArray.join(", ") : "ingen");
+
+  document.getElementById("igjen").textContent = 
+    "Gjenstår: " + (tallArray.length > 0 ? tallArray.join(", ") : "ingen");
+}
+
+function trekkTall() {
+  if (tallArray.length === 0) {
+    document.getElementById("resultat").textContent = "Ingen tall igjen!";
+    return;
+  }
+
+  // trekk et tilfeldig tall
+  let index = Math.floor(Math.random() * tallArray.length);
+  let valgtTall = tallArray[index];
+
+  // flytt tallet til trukketArray
+  trukketArray.push(valgtTall);
+  tallArray.splice(index, 1);
+
+  document.getElementById("resultat").textContent = "Trukket: " + valgtTall;
+  oppdaterVisning();
+}
+
+function angreTall() {
+  if (trukketArray.length === 0) {
+    document.getElementById("resultat").textContent = "Ingen trekk å angre!";
+    return;
+  }
+
+  // hent siste trukne tall
+  let sistTrukket = trukketArray.pop();
+
+  // legg det tilbake til tallArray
+  tallArray.push(sistTrukket);
+
+  document.getElementById("resultat").textContent = "La tilbake: " + sistTrukket;
+  oppdaterVisning();
+}
+
+// startvisning
+oppdaterVisning();
+</script>
+
+
+
+</body>
+</html>
